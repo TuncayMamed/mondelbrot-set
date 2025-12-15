@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Hakkında - Mandelbrot Set{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>Hakkında</h1>
+        <p>Mandelbrot seti ve bu web sitesi hakkında bilgi alın</p>
+    </div>
+</div>
+
+<div class="about-content">
+    <div class="container">
+        <div class="about-section">
+            <h2>Mandelbrot Set Nedir?</h2>
+            <div class="about-text">
+                <p>
+                    <strong>Mandelbrot seti</strong>, Benoit Mandelbrot tarafından keşfedilen ve fraktal geometrinin 
+                    en ünlü örneklerinden biri olan matematiksel bir nesnedir. Bu set, karmaşık sayılar düzleminde 
+                    tanımlanır ve sonsuz karmaşıklığa sahip sınırsız detaylar içerir.
+                </p>
+                <p>
+                    Matematiksel olarak, <em>zₙ₊₁ = zₙ² + c</em> iterasyonu ile tanımlanır. Eğer bu iterasyon 
+                    sonsuza giderse 'c' karmaşık sayısı Mandelbrot setinin dışında kalır, aksi takdirde setin 
+                    içinde yer alır.
+                </p>
+            </div>
+        </div>
+
+        <div class="about-section">
+            <h2>Bu Web Sitesi Hakkında</h2>
+            <div class="about-text">
+                <p>
+                    Bu web sitesi, Flask web framework'ü kullanılarak Python ile geliştirilmiştir. 
+                    Mandelbrot setinin görselleştirilmesi için NumPy kütüphanesi ile matematiksel hesaplamalar 
+                    yapılır ve Matplotlib kütüphanesi ile görsel oluşturulur.
+                </p>
+                
+                <h3>Teknik Detaylar:</h3>
+                <ul>
+                    <li><strong>Backend:</strong> Python Flask web framework</li>
+                    <li><strong>Hesaplama:</strong> NumPy ile optimize edilmiş matris işlemleri</li>
+                    <li><strong>Görselleştirme:</strong> Matplotlib ile yüksek kaliteli grafik oluşturma</li>
+                    <li><strong>Frontend:</strong> Responsive HTML5, CSS3 ve JavaScript</li>
+                    <li><strong>Tasarım:</strong> Modern, minimal ve kullanıcı dostu arayüz</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="about-section">
+            <h2>Fraktal Sanatı</h2>
+            <div class="about-text">
+                <p>
+                    Mandelbrot seti sadece matematiksel bir kurulum değil, aynı zamanda doğanın 
+                    kendi kendine organizasyon prensiplerini anlamamıza yardımcı olan bir sanat formudur. 
+                    Bulut şekillerinden, ağaç dallarına, kıyı şeritlerinden, akciğerlerin yapısına kadar 
+                    doğada birçok yerde fraktal yapılar gözlemlenebilir.
+                </p>
+                <p>
+                    Bu görselleştirme, matematik ile sanatın buluştuğu noktada, karmaşık matematiksel 
+                    kavramların nasıl görsel olarak büyüleyici hale getirilebileceğini göstermektedir.
+                </p>
+            </div>
+        </div>
+
+        <div class="about-section">
+            <h2>Benoit Mandelbrot (1924-2010)</h2>
+            <div class="about-text">
+                <p>
+                    <strong>Benoit Mandelbrot</strong>, Polonya asıllı Fransız-Amerikan matematikçi ve 
+                    "fraktal geometri" terimini ortaya atan bilim insanıdır. Çalışmaları ile 
+                    matematik, fizik, ekonomi ve sanat alanlarında devrim yaratmıştır.
+                </p>
+                <p>
+                    Mandelbrot'un en büyük katkısı, doğadaki karmaşık yapıların matematiksel 
+                    modellerini oluşturabilmesidir. Özellikle finansal piyasalardaki dalgalanmalardan, 
+                    kıyı şeritlerinin geometrisine kadar birçok alanda fraktal analiz yöntemlerini 
+                    kullanmıştır.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
