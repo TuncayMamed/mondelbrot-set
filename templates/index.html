@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Ana Sayfa - Mandelbrot Set{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Mandelbrot Set</h1>
+            <p class="hero-subtitle">Matematiksel fraktalların büyüleyici dünyasını keşfedin</p>
+            <a href="#fractal-section" class="cta-button">Fractal'ı Görüntüle</a>
+        </div>
+    </div>
+</div>
+
+<div id="fractal-section" class="fractal-section">
+    <div class="container">
+        <h2>Mandelbrot Set Görselleştirmesi</h2>
+        <p class="section-description">
+            Bu sayfa dinamik olarak oluşturulan bir Mandelbrot set görseli gösterir. 
+            Mandelbrot seti, karmaşık sayılar düzleminde tanımlanan ve fraktal geometrinin 
+            en ünlü örneklerinden biridir.
+        </p>
+        
+        <div class="fractal-container">
+            <img src="data:image/png;base64,{{ mandelbrot_image }}" alt="Mandelbrot Set" class="fractal-image">
+        </div>
+        
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>🔬 Matematik</h3>
+                <p>Mandelbrot seti, zₙ₊₁ = zₙ² + c formülü ile tanımlanan iteratif bir sistemdir.</p>
+            </div>
+            <div class="info-card">
+                <h3>🎨 Fraktal</h3>
+                <p>Her ölçekte kendine benzer karmaşık yapılar gösteren fraktal geometrinin güzel bir örneğidir.</p>
+            </div>
+            <div class="info-card">
+                <h3>💻 Hesaplama</h3>
+                <p>Bu görsel Python, NumPy ve Matplotlib kullanılarak gerçek zamanlı olarak hesaplanmıştır.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="features-section">
+    <div class="container">
+        <h2>Özellikler</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">📊</div>
+                <h3>Yüksek Çözünürlük</h3>
+                <p>400x400 piksel çözünürlükte detaylı görselleştirme</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">⚡</div>
+                <h3>Hızlı Hesaplama</h3>
+                <p>Optimize edilmiş NumPy algoritması ile hızlı render</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🎯</div>
+                <h3>Gerçek Zamanlı</h3>
+                <p>Her sayfa yüklemesinde yeni bir görsel oluşturulur</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
