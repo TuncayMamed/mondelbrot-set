@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Order Success - E-Commerce Store{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h3 class="mb-0"><i class="fas fa-check-circle"></i> Order Successful!</h3>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+                    <h4>Thank You for Your Order!</h4>
+                    <p class="text-muted">Order #{{ order.id }}</p>
+                </div>
+                
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h5>Shipping Address</h5>
+                        <p>{{ order.username }}<br>
+                           123 Main Street<br>
+                           City, State 12345<br>
+                           United States</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Order Date</h5>
+                        <p>{{ order.created_at.strftime('%B %d, %Y at %I:%M %p') if order.created_at else 'N/A' }}</p>
+                        
+                        <h5>Order Status</h5>
+                        <span class="badge bg-success">{{ order.status.title() }}</span>
+                    </div>
+                </div>
+                
+                <h5>Order Items</h5>
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in order_items %}
+                            <tr>
+                                <td>
+                                    <img src="{{ url_for('static', filename='uploads/' + (item.image_url or 'default.jpg')) }}" 
+                                         class="img-thumbnail" width="50" alt="{{ item.name }}">
+                                    {{ item.name }}
+                                </td>
+                                <td>${{ "%.2f"|format(item.price) }}</td>
+                                <td>{{ item.quantity }}</td>
+                                <td>${{ "%.2f"|format(item.price * item.quantity) }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th colspan="3" class="text-end">Total:</th>
+                                <th>${{ "%.2f"|format(order.total_amount) }}</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('products') }}" class="btn btn-primary">Continue Shopping</a>
+                    <a href="{{ url_for('profile') }}" class="btn btn-outline-primary">View My Orders</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
